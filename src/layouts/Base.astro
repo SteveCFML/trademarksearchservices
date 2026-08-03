@@ -1,0 +1,140 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  schema?: object;
+}
+
+const { title, description, canonical, ogImage, noindex = false, schema } = Astro.props;
+const siteUrl = 'https://www.trademarksearchservices.com';
+const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).toString();
+const ogImg = ogImage || `${siteUrl}/og-default.png`;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImg} />
+  <meta property="og:site_name" content="Trademark Search Services" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/styles/global.css" />
+
+  <!-- JSON-LD Schema -->
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+
+  <!-- Analytics placeholders — replace IDs before launch -->
+  <!-- Google Analytics -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script> -->
+
+  <!-- Microsoft Clarity -->
+  <!-- <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/XXXXXXXXXX";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script");</script> -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-row">
+        <a href="/" class="logo">Trademark<span>Search</span>Services</a>
+        <button class="menu-toggle" aria-label="Toggle menu" onclick="document.querySelector('nav ul').classList.toggle('open')">
+          <span></span><span></span><span></span>
+        </button>
+        <nav>
+          <ul>
+            <li><a href="/services/trademark-search">Services</a></li>
+            <li><a href="/learn/why-search-before-filing">Learn</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/how-it-works">How It Works</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/pricing" class="nav-cta">Order Your Search →</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Stop guessing. Start with certainty.</h2>
+      <p>Every search is reviewed by a licensed U.S. trademark attorney. Results delivered in 2 business days.</p>
+      <a href="/pricing" class="btn btn-ochre">Order Your Search →</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo mb-md" style="color:var(--paper-dark);">Trademark<span style="color:var(--ochre-light);">Search</span>Services</div>
+          <p style="max-width:320px;">Professional trademark conflict detection backed by attorney analysis. Federal, state, and common law searches delivered in 2 business days.</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="/services/trademark-search">Trademark Search</a></li>
+            <li><a href="/services/trademark-name-search">Name Search</a></li>
+            <li><a href="/services/logo-trademark-search">Logo Search</a></li>
+            <li><a href="/services/trademark-clearance-search">Clearance Search</a></li>
+            <li><a href="/services/international-trademark-search">International Search</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="/learn/why-search-before-filing">Why Search First?</a></li>
+            <li><a href="/learn/likelihood-of-confusion">Likelihood of Confusion</a></li>
+            <li><a href="/learn/comprehensive-clearance-guide">Clearance Guide</a></li>
+            <li><a href="/learn/trademark-classes-explained">Trademark Classes</a></li>
+            <li><a href="/learn/knockout-vs-comprehensive-search">Knockout vs Full Search</a></li>
+            <li><a href="/faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Locations</h4>
+          <ul>
+            <li><a href="/locations/charlotte">Charlotte</a></li>
+            <li><a href="/locations/atlanta">Atlanta</a></li>
+            <li><a href="/locations/new-york">New York</a></li>
+            <li><a href="/locations/los-angeles">Los Angeles</a></li>
+            <li><a href="/locations/chicago">Chicago</a></li>
+            <li><a href="/locations">All Locations →</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Trademark Search Services is operated by the Law Office of Steven J. Goralski.</span>
+        <span>
+          <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-of-service">Terms of Service</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
